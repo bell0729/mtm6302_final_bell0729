@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webdev 3 final</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <header id="header">
+        <h1 id="app-name">APP NAME</h1>
+    </header>
+    <section id="item-add">
+        <button type="button" id="button1" class="item-button">Lent to someone</button>
+        <input type="text" id="button2" class="item-button">Person/place name</input>
+        <input type="text" id="button3" class="item-button">Item name</input>
+        <button type="submit" id="button4" class="item-button">Submit</button>
+    </section>
+    <section id="filters">
+        <button type="submit" id="filter1" class="filter">All</button>
+        <button type="submit" id="filter2" class="filter">Away</button>
+        <button type="submit" id="filter3" class="filter">Returned</button>
+    </section>
+    <section id="media">
+        <div id="reset">
+            <button type="button" id="remove-all" class="remove-buttons">Remove all items</button>
+            <button type="button" id="confirm-remove" class="remove-buttons" hidden>Click to confirm</button>
+        </div>
+        <div id="items">
+            <ul id="item-list">
+                <li class="item">
+                    <div class="item-lent">Lent to someone</div>
+                    <div class="person-name">Bob</div>
+                    <div class="item-name">Car</div>
+                    <button class="mark-as-back">Mark as back</button>
+                    <button class="remove">Remove</button>
+                </li>
+                <li class="item">
+                    <div class="item-place">Placed somewhere</div>
+                    <div class="person-name">Freezer</div>
+                    <div class="item-name">Hammer</div>
+                    <button class="mark-as-back">Mark as back</button>
+                    <button class="remove">Remove</button>
+                </li>
+            </ul>
+        </div>
+    </section>
+</body>
+</html>
