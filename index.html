@@ -8,39 +8,50 @@
 </head>
 <body>
     <header id="header">
-        <h1 id="app-name">APP NAME</h1>
+        <h1 id="app-name">Lost and Found Log</h1>
     </header>
+    <section id="confirm-message">
+        <div class="confirm hide">Item was added to the list</div>
+        <div class="confirm hide">Item was removed from the list</div>
+        <div class="confirm hide">List reset</div>
+        <div class="error hide">Please fill out all form fields</div>
+    </section>
     <section id="item-add">
-        <button type="button" id="button1" class="item-button">Lent to someone</button>
-        <input type="text" id="button2" class="item-button">Person/place name</input>
-        <input type="text" id="button3" class="item-button">Item name</input>
-        <button type="submit" id="button4" class="item-button">Submit</button>
+        <button type="button" id="button1" class="item-button input-item item1">Lent to someone</button>
+        <input type="text" id="button2" class="item-button input-item item2">Person/place name</input>
+        <input type="text" id="button3" class="item-button input-item item3">Item name</input>
+        <button type="submit" id="button4" class="item-button input-item item4">Submit</button>
     </section>
     <section id="filters">
-        <button type="submit" id="filter1" class="filter">All</button>
-        <button type="submit" id="filter2" class="filter">Away</button>
-        <button type="submit" id="filter3" class="filter">Returned</button>
+        <button type="submit" id="filter1" class="filter selected input-item">All</button>
+        <button type="submit" id="filter2" class="filter input-item">Away</button>
+        <button type="submit" id="filter3" class="filter input-item">Returned</button>
+    </section>
+    <section id="filter-info">
+        <div class="filter-message">All items showing</div>
+        <div class="filter-message hide">Nothing away right now</div>
+        <div class="filter-message hide">No items have come back yet</div>
     </section>
     <section id="media">
         <div id="reset">
-            <button type="button" id="remove-all" class="remove-buttons">Remove all items</button>
-            <button type="button" id="confirm-remove" class="remove-buttons" hidden>Click to confirm</button>
+            <button type="button" id="remove-all" class="remove-buttons remove input-item">Remove all items</button>
+            <button type="button" id="confirm-remove" class="remove-buttons input-item hide">Click to confirm</button>
         </div>
         <div id="items">
             <ul id="item-list">
-                <li class="item">
+                <li class="item away">
                     <div class="item-lent">Lent to someone</div>
                     <div class="person-name">Bob</div>
                     <div class="item-name">Car</div>
-                    <button class="mark-as-back">Mark as back</button>
-                    <button class="remove">Remove</button>
+                    <button id="big-button" class="mark-as-back input-item">Mark as back</button>
+                    <button class="remove input-item">Remove</button>
                 </li>
-                <li class="item">
+                <li class="item back">
                     <div class="item-place">Placed somewhere</div>
                     <div class="person-name">Freezer</div>
                     <div class="item-name">Hammer</div>
-                    <button class="mark-as-back">Mark as back</button>
-                    <button class="remove">Remove</button>
+                    <button id="big-button" class="mark-as-back back-button input-item">Mark as back</button>
+                    <button class="remove input-item">Remove</button>
                 </li>
             </ul>
         </div>
