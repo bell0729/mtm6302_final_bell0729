@@ -1,11 +1,11 @@
 /* #3a90c2 main
 #b3b3b3 second
 page colour white
-
-/* body{
+*/
+body{
     background-color: black;
     color: auto;
-} */
+}
 /* temp just so I don't go blind from a white screen*/
 
 body{
@@ -354,7 +354,7 @@ button{
         color: white;
     }
 
-    #big-button{
+    .big-button{
         height: auto;
     }
 

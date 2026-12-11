@@ -11,10 +11,10 @@
         <h1 id="app-name">Lost and Found Log</h1>
     </header>
     <section id="confirm-message">
-        <div class="confirm hide">Item was added to the list</div>
-        <div class="confirm hide">Item was removed from the list</div>
-        <div class="confirm hide">List reset</div>
-        <div class="error hide">Please fill out all form fields</div>
+        <div id="c-item-add" class="confirm hide">Item was added to the list</div>
+        <div id="c-item-remove" class="confirm hide">Item was removed from the list</div>
+        <div id="c-list-reset" class="confirm hide">List reset</div>
+        <div id="c-error" class="error hide">Please fill out all form fields</div>
     </section>
     <section id="item-add">
         <button type="button" id="button1" class="item-button input-item item1">Lent to someone</button>
@@ -28,9 +28,9 @@
         <button type="submit" id="filter3" class="filter input-item">Returned</button>
     </section>
     <section id="filter-info">
-        <div class="filter-message">All items showing</div>
-        <div class="filter-message hide">Nothing away right now</div>
-        <div class="filter-message hide">No items have come back yet</div>
+        <div id="show1" class="filter-message">All items showing</div>
+        <div id="show2" class="filter-message hide">Nothing away right now</div>
+        <div id="show3" class="filter-message hide">No items have come back yet</div>
     </section>
     <section id="media">
         <div id="reset">
@@ -39,22 +39,9 @@
         </div>
         <div id="items">
             <ul id="item-list">
-                <li class="item away">
-                    <div class="item-lent">Lent to someone</div>
-                    <div class="person-name">Bob</div>
-                    <div class="item-name">Car</div>
-                    <button id="big-button" class="mark-as-back input-item">Mark as back</button>
-                    <button class="remove input-item">Remove</button>
-                </li>
-                <li class="item back">
-                    <div class="item-place">Placed somewhere</div>
-                    <div class="person-name">Freezer</div>
-                    <div class="item-name">Hammer</div>
-                    <button id="big-button" class="mark-as-back back-button input-item">Mark as back</button>
-                    <button class="remove input-item">Remove</button>
-                </li>
             </ul>
         </div>
     </section>
+    <script src="js/script.js"></script>
 </body>
 </html>
