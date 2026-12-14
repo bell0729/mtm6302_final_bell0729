@@ -15,8 +15,13 @@ const $confirmItemAdd = document.getElementById("c-item-add")
 const $confirmItemRemove = document.getElementById("c-item-remove")
 const $confirmListReset = document.getElementById("c-list-reset")
 const $confirmError = document.getElementById("c-error")
+let selectedFilter = 1
+let $totalBack = 0
+let $passed = false
 let $thingNum = 0
 let idNum = 0
+let $lastMark = [-1]
+let $highestMark = 0
 const $thing = [{
     id: 0,
     name: "Kitsu",
@@ -45,30 +50,77 @@ function lent(){
 
 $filter1.addEventListener("click", filter1)
 function filter1(){
+    selectedFilter = 1
     $filter1.classList.add("selected")
     $filter2.classList.remove("selected")
     $filter3.classList.remove("selected")
     $filterShow1.classList.remove("hide")
     $filterShow2.classList.add("hide")
     $filterShow3.classList.add("hide")
+    let awayFind = Array.from(document.querySelectorAll('li'))
+    for(i=0; i<$thing.length-1; i++){
+        awayFind[i].classList.remove("hide")
+    }
 }
 $filter2.addEventListener("click", filter2)
 function filter2(){
+    selectedFilter = 2
     $filter1.classList.remove("selected")
     $filter2.classList.add("selected")
     $filter3.classList.remove("selected")
     $filterShow1.classList.add("hide")
     $filterShow2.classList.remove("hide")
     $filterShow3.classList.add("hide")
+    $totalBack = 0
+    let awayFind = Array.from(document.querySelectorAll('li'))
+    for(i=0; i<$thing.length-1; i++){
+        if(!awayFind[i].classList.contains("back")){
+            $totalBack++
+            awayFind[i].classList.remove("hide")
+        }
+        if(awayFind[i].classList.contains("back") == true){
+            awayFind[i].classList.add("hide")
+        }
+    }
+    if($totalBack == 1){
+        $filterShow2.textContent = "1 item away right now"
+    }
+    else if($totalBack > 1){
+        $filterShow2.textContent = ($totalBack + " items away right now")
+    }
+    else{
+        $filterShow2.textContent = "Nothing away right now"
+    }
 }
 $filter3.addEventListener("click", filter3)
 function filter3(){
+    selectedFilter = 3
     $filter1.classList.remove("selected")
     $filter2.classList.remove("selected")
     $filter3.classList.add("selected")
     $filterShow1.classList.add("hide")
     $filterShow2.classList.add("hide")
     $filterShow3.classList.remove("hide")
+    $totalBack = 0
+    let awayFind = Array.from(document.querySelectorAll('li'))
+    for(i=0; i<$thing.length-1; i++){
+        if(awayFind[i].classList.contains("back") == true){
+            $totalBack++
+            awayFind[i].classList.remove("hide")
+        }
+        if(!awayFind[i].classList.contains("back")){
+            awayFind[i].classList.add("hide")
+        }
+    }
+    if($totalBack == 1){
+        $filterShow3.textContent = "1 item has come back"
+    }
+    else if($totalBack > 1){
+        $filterShow3.textContent = ($totalBack + " items have come back")
+    }
+    else{
+        $filterShow3.textContent = "No items have come back yet"
+    }
 }
 
 $submit.addEventListener("click", addItem)
@@ -80,6 +132,45 @@ function addItem(){
         lent: $thing.at($thingNum).lent,
         away: $thing.at($thingNum).away
     })
+    htmlAdd()
+    saveAway()
+    $back = document.querySelectorAll(".mark-as-back")
+    $remove = document.querySelectorAll(".remove")
+    // console.log($remove)
+    markAsBackClick()
+    remove()
+    idNum++
+    $lentName.value = ""
+    $itemName.value = ""
+    // $confirmItemAdd.classList.remove("hide") this shows the update message, disabled for speed
+    $confirmItemRemove.classList.add("hide")
+    $confirmListReset.classList.add("hide")
+    $confirmError.classList.add("hide")
+}
+
+function saveAway(){
+    let awayFind = Array.from(document.querySelectorAll('li'))
+    for(i=0; i<$thing.length-1; i++){
+        if($thing.at(i).away == false && test == false){
+            awayFind[i].classList.add("back")
+            let $markBackButton = awayFind[i].children[3]
+            $markBackButton.classList.add("font-smaller")
+            $markBackButton.textContent = "Mark as away"
+            // awayFind[i-1].classList.remove("back")
+        }
+        if($thing.at(i).away == false && test == true){
+            awayFind[i].classList.add("back")
+            awayFind[i+1].classList.remove("back")
+            let $markBackButton = awayFind[i].children[3]
+            $markBackButton.classList.add("font-smaller")
+            $markBackButton.textContent = "Mark as away"
+            test = false
+        }
+    }
+    $thing.at(idNum).away = true
+}
+
+function htmlAdd(){
     $items.push(`<li id="${idNum}" class="item">
                     <div class="item-lent">${$thing.at($thingNum).lent}</div>
                     <div class="person-name">${$thing.at($thingNum).name}</div>
@@ -88,42 +179,37 @@ function addItem(){
                     <button class="remove input-item">Remove</button>
                 </li>`)
     $itemList.innerHTML = ($items.join(""))
-    let awayFind = Array.from(document.querySelectorAll('li'))
-    for(i=0; i<$thing.length-1; i++){
-        if($thing.at(i).away == false){
-            awayFind[i].classList.add("back")
-        }
-        $thing.at(idNum).away = true
-    }
-    $back = document.querySelectorAll(".mark-as-back")
-    $remove = document.querySelectorAll(".remove")
-    console.log($remove)
-    markAsBackClick()
-    remove()
-    idNum++
-    $lentName.value = ""
-    $itemName.value = ""
-    $confirmItemAdd.classList.remove("hide")
-    $confirmItemRemove.classList.add("hide")
-    $confirmListReset.classList.add("hide")
-    $confirmError.classList.add("hide")
-}
-
-function test2(){
-    console.log($thing.at(0))
-    console.log($thing.at(2))
-    console.log($thing.at(5))
 }
 
 function markAsBackClick(){
     $back.forEach((button, index) => {
         button.addEventListener('click', () => {
             button.parentElement.classList.toggle("back")
+            if($thing.at(index).away == true){
+                $lastMark.push(index)
+            }
+            if($thing.at(index).away == false){
+                $lastMark = $lastMark.filter(num => num !== index)
+            }
+            $highestMark = Math.max(...$lastMark)
             if($thing.at(index).away == false){
                 $thing.at(index).away = true
+                button.textContent = "Mark as back"
+                button.classList.remove("font-smaller")
             }
             else if($thing.at(index).away == true){
                 $thing.at(index).away = false
+                button.textContent = "Mark as away"
+                button.classList.add("font-smaller")
+            }
+            if(selectedFilter == 1){
+                filter1()
+            }
+            if(selectedFilter == 2){
+                filter2()
+            }
+            if(selectedFilter == 3){
+                filter3()
             }
         })
     })
@@ -151,15 +237,75 @@ function reset(){
     $confirmItemRemove.classList.add("hide")
     $confirmListReset.classList.remove("hide")
     $confirmError.classList.add("hide")
+    x = 0
 }
 
+let x = 0
+let y = 0
+let idShiftFix = 0
+let test = false
+
 function remove(){
-    console.log($thing)
     $remove.forEach((button, index) => {
         button.addEventListener('click', () => {
+            if($passed == false){
+                for(i=idNum; i>1; i--){
+                    $thing.at(i).away = $thing.at(i-1).away
+                }
+            }
+            $passed = true
+            test = true
             $thing.splice(index, 1)
-            $items.splice(index, 1)
+            for(z=0; z<$thing.length; z++){
+                $thing.at(z).id -= idShiftFix
+            }
+            for(i=0; i<idNum; i++){
+                if(i < index){
+                    $thing.at(i).id++
+                }
+                if(i == 0){
+                    $thing.at(i).id = 0
+                }
+            }
+            idShiftFix=1
+            x=0
+            idNum--
+            $items.splice(index-1, 1)
+            $itemList.innerHTML = ($items.join(""))
+            $remove = document.querySelectorAll(".remove")
+            console.log(idNum)
+            console.log($items)
             console.log($thing)
+            afterRemove()
+            y++
+            if($highestMark < index){
+                for(i=$thing.length-1; i>0; i--){
+                    if($thing.at(i).away == false){
+                        $thing.at(i).away = true
+                        if(y==1){
+                            $thing.at(i+y).away = false
+                        }
+                        else{
+                            $thing.at(i).away = false
+                        }
+                    }
+                }
+                //GLITCHESSSSSS item below one that is visibly false becomes visibly false once after any above item removed
+            }
+            saveAway()
+            remove()
+        })
+    })
+}
+
+function afterRemove(){
+    $remove.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            button.parentElement.classList.toggle("back")
+            if($thing.at(index).away == true){
+                $thing.at(index-x).away = false
+                console.log(x,"hi")
+            }
         })
     })
 }
