@@ -142,6 +142,11 @@ button{
     border-style: none;
 }
 
+#remove-all{
+    background-color: #d45555;
+    border-style: none;
+}
+
 #confirm-remove{
     background-color: red;
     border-style: none;
