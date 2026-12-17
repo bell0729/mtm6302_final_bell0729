@@ -329,6 +329,8 @@ function remove(){
 }
 
 //save section below ----------------------------------------------------------------------------------------------------
+//this was my best attempt to save the items to local storage
+//if you would like to see what it does, there are a few more items that need to be uncommented above this, they are noted as "part of the save feature"
 
 // const $storageKey = "mtm6302-final-key"
 
