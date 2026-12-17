@@ -181,14 +181,14 @@ function addItem(){
     $idNum++
     $lentName.value = ""
     $itemName.value = ""
-    //$confirmItemAdd.classList.remove("hide") //this shows the update message, disable for extra speed while debuging
+    $confirmItemAdd.classList.remove("hide")
     $confirmItemRemove.classList.add("hide")
     $confirmListReset.classList.add("hide")
     $confirmError.classList.add("hide")
     $saveError.classList.add("hide")
     $confirmListLoad.classList.add("hide")
     $loadError.classList.add("hide")
-    save()
+    // save()--------------------------------------------------------------------------part of the save feature
 }
 
 function saveAway(){
@@ -308,7 +308,7 @@ function reset(){
     sumDisapear = []
     $hideRan = false
     $ran = false
-    localStorage.removeItem($storageKey)
+    // localStorage.removeItem($storageKey)-----------------------------------part of the save feature
 }
 
 let x = 0
@@ -330,70 +330,72 @@ function remove(){
 
 //save section below ----------------------------------------------------------------------------------------------------
 
-const $storageKey = "mtm6302-final-key"
+// const $storageKey = "mtm6302-final-key"
 
-function preSave(){
-    // addItem()
-    // $itemList.children[$thing.length-2].classList.add("disapear")
-    // $itemList.children[$thing.length-2].style.display = 'none'
-    save()
-}
+// function preSave(){
+//     addItem()
+//     $itemList.children[$thing.length-2].classList.add("disapear")
+//     $itemList.children[$thing.length-2].style.display = 'none'
+//     save()
+// }
 
-function save(){
-    $acceptSave = true
-    const $saveList = {front: $items,
-                        back: $thing,
-                        high: $idNum
-                    }
-    try{
-        localStorage.setItem($storageKey, JSON.stringify($saveList))
-        console.log("saved")
-    }
-    catch(error){
-        console.error(error)
-        $confirmItemAdd.classList.add("hide")
-        $confirmItemRemove.classList.add("hide")
-        $confirmListReset.classList.add("hide")
-        $confirmError.classList.add("hide")
-        $saveError.classList.remove("hide")
-        $confirmListLoad.classList.add("hide")
-        $loadError.classList.add("hide")
-    }
-}
+// function save(){
+//     $acceptSave = true
+//     const $saveList = {front: $items,
+//                         back: $thing,
+//                         high: $idNum
+//                     }
+//     try{
+//         localStorage.setItem($storageKey, JSON.stringify($saveList))
+//         console.log("saved")
+//     }
+//     catch(error){
+//         console.error(error)
+//         $confirmItemAdd.classList.add("hide")
+//         $confirmItemRemove.classList.add("hide")
+//         $confirmListReset.classList.add("hide")
+//         $confirmError.classList.add("hide")
+//         $saveError.classList.remove("hide")
+//         $confirmListLoad.classList.add("hide")
+//         $loadError.classList.add("hide")
+//     }
+// }
 
-function loadList(){
-    try{
-    const $savedChoices = localStorage.getItem($storageKey)
-    if($savedChoices === null){
-      return
-    }
-    const $saveList = JSON.parse($savedChoices)
-    $items = $saveList.front
-    $thing = $saveList.back
-    $idNum = $saveList.high
-    $itemList.innerHTML = ($items.join(""))
-    $itemList.children[0].classList.add("disapear")
-    $itemList.children[0].style.display = 'none'
-    preSave()
-    console.log($thing)
-    $confirmItemAdd.classList.add("hide")
-    $confirmItemRemove.classList.add("hide")
-    $confirmListReset.classList.add("hide")
-    $confirmError.classList.add("hide")
-    $saveError.classList.add("hide")
-    $confirmListLoad.classList.remove("hide")
-    $loadError.classList.add("hide")
-    }
-    catch(error){
-        console.error(error)
-        $confirmItemAdd.classList.add("hide")
-        $confirmItemRemove.classList.add("hide")
-        $confirmListReset.classList.add("hide")
-        $confirmError.classList.add("hide")
-        $saveError.classList.add("hide")
-        $confirmListLoad.classList.add("hide")
-        $loadError.classList.remove("hide")
-    }
-}
+// function loadList(){
+//     try{
+//     const $savedChoices = localStorage.getItem($storageKey)
+//     if($savedChoices === null){
+//       return
+//     }
+//     const $saveList = JSON.parse($savedChoices)
+//     $items = $saveList.front
+//     $thing = $saveList.back
+//     $idNum = $saveList.high
+//     $itemList.innerHTML = ($items.join(""))
+//     $itemList.children[0].classList.add("disapear")
+//     $itemList.children[0].style.display = 'none'
+//     addItem()
+//     $itemList.children[$thing.length-2].classList.add("disapear")
+//     $itemList.children[$thing.length-2].style.display = 'none'
+//     console.log($thing)
+//     $confirmItemAdd.classList.add("hide")
+//     $confirmItemRemove.classList.add("hide")
+//     $confirmListReset.classList.add("hide")
+//     $confirmError.classList.add("hide")
+//     $saveError.classList.add("hide")
+//     $confirmListLoad.classList.remove("hide")
+//     $loadError.classList.add("hide")
+//     }
+//     catch(error){
+//         console.error(error)
+//         $confirmItemAdd.classList.add("hide")
+//         $confirmItemRemove.classList.add("hide")
+//         $confirmListReset.classList.add("hide")
+//         $confirmError.classList.add("hide")
+//         $saveError.classList.add("hide")
+//         $confirmListLoad.classList.add("hide")
+//         $loadError.classList.remove("hide")
+//     }
+// }
 
-loadList()
+// loadList()
