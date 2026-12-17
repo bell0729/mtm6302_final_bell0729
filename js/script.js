@@ -1,3 +1,6 @@
+function eReset(){
+    localStorage.removeItem($storageKey)
+}
 const $lentPlaced = document.getElementById("button1")
 const $lentName = document.getElementById("button2")
 const $itemName = document.getElementById("button3")
@@ -15,25 +18,27 @@ const $confirmItemAdd = document.getElementById("c-item-add")
 const $confirmItemRemove = document.getElementById("c-item-remove")
 const $confirmListReset = document.getElementById("c-list-reset")
 const $confirmError = document.getElementById("c-error")
+const $saveError = document.getElementById("s-error")
+const $confirmListLoad = document.getElementById("c-list-load")
+const $loadError = document.getElementById("l-error")
 let selectedFilter = 1
 let $totalBack = 0
 let $passed = false
 let $thingNum = 0
-let idNum = 0
-let $lastMark = [-1]
-let $highestMark = 0
-const $thing = [{
+let $idNum = 0
+let $thing = [{
     id: 0,
     name: "Kitsu",
     item: "Bat",
     lent: "Lent to someone",
     away: true
 }]
-const $items = []
+let $items = []
 let $back = document.querySelectorAll(".mark-as-back")
 let $lentCount = true
 let $remove = document.querySelectorAll(".remove")
 let sumDisapear = []
+let $acceptSave = true
 
 $lentPlaced.addEventListener("click", lent)
 function lent(){
@@ -85,7 +90,7 @@ function filter2(){
     $filterShow1.classList.add("hide")
     $filterShow2.classList.remove("hide")
     $filterShow3.classList.add("hide")
-    $totalBack = 0
+    $totalBack = -1
     let awayFind = Array.from(document.querySelectorAll('li'))
     for(i=0; i<$thing.length-1; i++){
         if(awayFind[i].classList.contains("disapear") == false){
@@ -141,10 +146,17 @@ function filter3(){
     }
 }
 
+let $hideRan = false
+let $ran = false
+let interval = 0
+let firstRemove = 2
+let secondRemove = 3
+
 $submit.addEventListener("click", addItem)
 function addItem(){
+    $acceptSave = false
     $thing.push({
-        id: idNum,
+        id: $idNum,
         name: $thing.at($thingNum).name = $lentName.value,
         item: $thing.at($thingNum).item = $itemName.value,
         lent: $thing.at($thingNum).lent,
@@ -152,17 +164,31 @@ function addItem(){
     })
     htmlAdd()
     saveAway()
+    $itemList.children[0].style.display = 'none'
+    if($hideRan == false){
+        $hideRan = true
+        $idNum++
+        addItem()
+    }
+    if($ran == false){
+        $ran = true
+        $idNum--
+    }
     $back = document.querySelectorAll(".mark-as-back")
     $remove = document.querySelectorAll(".remove")
     markAsBackClick()
     remove()
-    idNum++
+    $idNum++
     $lentName.value = ""
     $itemName.value = ""
-    $confirmItemAdd.classList.remove("hide") //this shows the update message, disable for extra speed while debuging
+    //$confirmItemAdd.classList.remove("hide") //this shows the update message, disable for extra speed while debuging
     $confirmItemRemove.classList.add("hide")
     $confirmListReset.classList.add("hide")
     $confirmError.classList.add("hide")
+    $saveError.classList.add("hide")
+    $confirmListLoad.classList.add("hide")
+    $loadError.classList.add("hide")
+    save()
 }
 
 function saveAway(){
@@ -188,10 +214,13 @@ function saveAway(){
         filterUnHide()
         filter3()
     }
+    if($acceptSave == true){
+        preSave()
+    }
 }
 
 function htmlAdd(){
-    $items.push(`<li id="${idNum}" class="item">
+    $items.push(`<li id="${$idNum}" class="item">
                     <div class="item-lent">${$thing.at($thingNum).lent}</div>
                     <div class="person-name">${$thing.at($thingNum).name}</div>
                     <div class="item-name">${$thing.at($thingNum).item}</div>
@@ -223,13 +252,6 @@ function markAsBackClick(){
         button.addEventListener('click', () => {
             if(button.parentElement.classList.contains("disapear") == false){
                 button.parentElement.classList.toggle("back")
-                if($thing.at(index).away == true){
-                    $lastMark.push(index)
-                }
-                if($thing.at(index).away == false){
-                    $lastMark = $lastMark.filter(num => num !== index)
-                }
-                $highestMark = Math.max(...$lastMark)
                 if($thing.at(index).away == false){
                     $thing.at(index).away = true
                     button.textContent = "Mark as back"
@@ -249,6 +271,9 @@ function markAsBackClick(){
                 if(selectedFilter == 3){
                     filter3()
                 }
+            }
+            if($acceptSave == true){
+                preSave()
             }
         })
     })
@@ -270,14 +295,20 @@ function reset(){
     lent()
     $lentName.value = ""
     $itemName.value = ""
-    idNum = 0
+    $idNum = 0
     $thing.at(0).away = true
     $confirmItemAdd.classList.add("hide")
     $confirmItemRemove.classList.add("hide")
     $confirmListReset.classList.remove("hide")
     $confirmError.classList.add("hide")
+    $saveError.classList.add("hide")
+    $confirmListLoad.classList.add("hide")
+    $loadError.classList.add("hide")
     x = 0
     sumDisapear = []
+    $hideRan = false
+    $ran = false
+    localStorage.removeItem($storageKey)
 }
 
 let x = 0
@@ -285,12 +316,84 @@ let y = 0
 let idShiftFix = 0
 
 function remove(){
-    $remove.forEach((button, index) => {
+    $remove.forEach((button) => {
         button.addEventListener('click', () => {
-            // button.parentElement.classList.toggle("hide")
             button.parentElement.classList.toggle("disapear")
             button.parentElement.style.display = 'none'
             button.classList.remove("remove")
+            if($acceptSave == true){
+                preSave()
+            }
         })
     })
 }
+
+//save section below ----------------------------------------------------------------------------------------------------
+
+const $storageKey = "mtm6302-final-key"
+
+function preSave(){
+    // addItem()
+    // $itemList.children[$thing.length-2].classList.add("disapear")
+    // $itemList.children[$thing.length-2].style.display = 'none'
+    save()
+}
+
+function save(){
+    $acceptSave = true
+    const $saveList = {front: $items,
+                        back: $thing,
+                        high: $idNum
+                    }
+    try{
+        localStorage.setItem($storageKey, JSON.stringify($saveList))
+        console.log("saved")
+    }
+    catch(error){
+        console.error(error)
+        $confirmItemAdd.classList.add("hide")
+        $confirmItemRemove.classList.add("hide")
+        $confirmListReset.classList.add("hide")
+        $confirmError.classList.add("hide")
+        $saveError.classList.remove("hide")
+        $confirmListLoad.classList.add("hide")
+        $loadError.classList.add("hide")
+    }
+}
+
+function loadList(){
+    try{
+    const $savedChoices = localStorage.getItem($storageKey)
+    if($savedChoices === null){
+      return
+    }
+    const $saveList = JSON.parse($savedChoices)
+    $items = $saveList.front
+    $thing = $saveList.back
+    $idNum = $saveList.high
+    $itemList.innerHTML = ($items.join(""))
+    $itemList.children[0].classList.add("disapear")
+    $itemList.children[0].style.display = 'none'
+    preSave()
+    console.log($thing)
+    $confirmItemAdd.classList.add("hide")
+    $confirmItemRemove.classList.add("hide")
+    $confirmListReset.classList.add("hide")
+    $confirmError.classList.add("hide")
+    $saveError.classList.add("hide")
+    $confirmListLoad.classList.remove("hide")
+    $loadError.classList.add("hide")
+    }
+    catch(error){
+        console.error(error)
+        $confirmItemAdd.classList.add("hide")
+        $confirmItemRemove.classList.add("hide")
+        $confirmListReset.classList.add("hide")
+        $confirmError.classList.add("hide")
+        $saveError.classList.add("hide")
+        $confirmListLoad.classList.add("hide")
+        $loadError.classList.remove("hide")
+    }
+}
+
+loadList()
